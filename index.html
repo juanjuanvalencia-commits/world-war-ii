@@ -1,0 +1,929 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The War Week by Week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E8EBE6; --surface:#F5F6F2; --ink:#1A1E1B; --muted:#5A635C; --rule:#C7CDC5; --faint:#DCE0D9;
+  --accent:#2C4A6E;
+  --t-W:#2F66B3; --t-A:#167F86; --t-E:#B0342E; --t-M:#B8801A; --t-P:#2F7D46; --t-C:#7D4FB0; --t-G:#6A6F6B;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#141816; --surface:#1B201D; --ink:#E4E8E2; --muted:#9AA39C; --rule:#343B36; --faint:#252B27;
+    --accent:#8FB0D8;
+    --t-W:#6F9BE0; --t-A:#4CB9BF; --t-E:#E06A62; --t-M:#E0AE4E; --t-P:#63B57A; --t-C:#AE8BDD; --t-G:#A4A9A5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#141816; --surface:#1B201D; --ink:#E4E8E2; --muted:#9AA39C; --rule:#343B36; --faint:#252B27;
+  --accent:#8FB0D8;
+  --t-W:#6F9BE0; --t-A:#4CB9BF; --t-E:#E06A62; --t-M:#E0AE4E; --t-P:#63B57A; --t-C:#AE8BDD; --t-G:#A4A9A5;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1040px;margin:0 auto}
+header.top{padding-block:40px 20px;display:grid;gap:10px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,68px);line-height:.95;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 24px;font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:500}
+
+/* overview strip */
+.overview{margin-block:18px 8px}
+.ov-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ov-head span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.ov-scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--surface);border-radius:3px}
+#strip{display:block;cursor:crosshair}
+
+/* controls */
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px;border-bottom:1px solid var(--rule);display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:2px;padding:4px 9px 3px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip .sw{width:10px;height:10px;border-radius:1px;background:var(--c)}
+.chip[aria-pressed="false"]{color:var(--muted);background:transparent}
+.chip[aria-pressed="false"] .sw{background:transparent;outline:1.5px solid var(--c);outline-offset:-1.5px}
+.chip:focus-visible,.yr:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.yr{font-family:var(--mono);font-size:12.5px;border:none;background:none;color:var(--accent);cursor:pointer;padding:3px 6px;text-decoration:underline;text-underline-offset:3px}
+.search{flex:1 1 200px;min-width:0;font:inherit;font-size:14px;padding:5px 9px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:2px}
+.tog{font-family:var(--mono);font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* timeline */
+.year{font-family:var(--display);font-weight:700;font-size:54px;line-height:1;margin:44px 0 6px;color:var(--ink);letter-spacing:.01em;scroll-margin-top:130px;display:flex;align-items:baseline;gap:14px}
+.year small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
+.week{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding-block:12px;border-top:1px solid var(--rule);scroll-margin-top:130px}
+.week.flash{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:color-mix(in srgb,var(--accent) 16%,transparent)}to{background:transparent}}
+.wk-label{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.35;font-variant-numeric:tabular-nums}
+.wk-label b{display:block;font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink);letter-spacing:.02em}
+.wk-label .ticks{display:flex;gap:2px;margin-top:6px}
+.wk-label .ticks i{width:6px;height:6px;background:var(--c)}
+ul.ev{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.ev li{display:grid;grid-template-columns:84px 48px 1fr;gap:10px;align-items:baseline}
+.tag{font-family:var(--display);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);border-left:3px solid var(--c);padding-left:6px;line-height:1.2;white-space:nowrap}
+.d{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.txt mark{background:color-mix(in srgb,var(--t-M) 35%,transparent);color:inherit;padding:0 1px}
+.empty{padding:40px 0;color:var(--muted);font-style:italic}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);max-width:70ch}
+
+@media (max-width:640px){
+  .week{grid-template-columns:1fr}
+  .wk-label{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .wk-label b{display:inline}
+  .wk-label .ticks{margin-top:0}
+  ul.ev li{grid-template-columns:auto 1fr;gap:2px 10px}
+  ul.ev li .txt{grid-column:1/-1}
+  .year{font-size:42px}
+  #chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+  .chip{white-space:nowrap;flex:none;font-size:13px}
+  #years{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+  .count{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.week.flash{animation:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <nav style="display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-bottom:10px"><a href="es.html" style="color:inherit">Leer en español</a><a href="https://juanjuanvalencia-commits.github.io/" style="color:inherit">All timelines</a></nav>
+    <div class="eyebrow">1 September 1939 – 12 September 1945</div>
+    <h1>The War Week by Week</h1>
+    <p class="lede">Every week of the Second World War, from the invasion of Poland to the last surrender ceremonies in Asia, with the main events in each theatre. Filter by theatre, jump to a year, or search for a place, battle or operation.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section class="overview" aria-label="Overview of events per week">
+    <div class="ov-head"><span>Events per week by theatre. Click a column to jump to that week.</span><span id="ovHover">&nbsp;</span></div>
+    <div class="ov-scroll"><canvas id="strip" height="126"></canvas></div>
+  </section>
+
+  <div class="controls">
+    <div class="row" id="chips" role="group" aria-label="Theatres"></div>
+    <div class="row">
+      <input class="search" id="q" type="search" placeholder="Search: Stalingrad, Malta, convoy, kamikaze…" aria-label="Search events">
+      <span id="years" class="row"></span>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <main id="tl"></main>
+
+  <footer>
+    Weeks run Monday to Sunday; week 1 is the week in which Germany invaded Poland. Multi-day battles and operations are placed in the week they began, with the span given in the text. Placement of some events in a theatre is a judgement call: Norway and the Low Countries sit under Western Europe, Malaya and the Dutch East Indies under the Pacific, and Hong Kong under China–Burma–India.
+  </footer>
+</div>
+
+<script>
+const EVENTS = `
+1939-09-01|E|Germany invades Poland; the Schleswig-Holstein shells Westerplatte and the Luftwaffe bombs Wieluń
+1939-09-03|G|Britain and France declare war on Germany; Australia and New Zealand follow the same day
+1939-09-03|A|U-30 sinks the liner Athenia without warning, the first British ship lost of the war
+1939-09-04|W|First units of the British Expeditionary Force begin crossing to France
+1939-09-07|W|French troops begin the limited Saar Offensive into Germany
+1939-09-09|E|Polish counter-attack opens the Battle of the Bzura, the largest battle of the campaign
+1939-09-10|G|Canada declares war on Germany
+1939-09-14|A|U-39 becomes the first U-boat sunk, by British destroyers after a failed attack on Ark Royal
+1939-09-16|C|Soviet–Japanese ceasefire formally ends the Khalkhin Gol fighting in Mongolia
+1939-09-13|C|First Battle of Changsha begins; the Chinese hold the city by early October
+1939-09-17|E|The Soviet Union invades eastern Poland under the secret protocol of the Molotov–Ribbentrop Pact
+1939-09-17|A|U-29 sinks the aircraft carrier HMS Courageous in the Western Approaches
+1939-09-27|E|Warsaw capitulates after three weeks of siege and bombardment
+1939-09-28|G|German–Soviet Boundary and Friendship Treaty partitions Poland; Estonia signs a Soviet bases pact
+1939-10-06|E|Last Polish field units surrender after the Battle of Kock
+1939-10-06|G|Hitler's Reichstag speech offers peace on the basis of the conquest of Poland; Britain and France reject it
+1939-10-10|G|Lithuania signs a mutual assistance pact admitting Soviet garrisons
+1939-10-12|G|Germany establishes the General Government in occupied central Poland
+1939-10-14|A|U-47 under Günther Prien penetrates Scapa Flow and sinks the battleship Royal Oak
+1939-10-16|W|First Luftwaffe raid on Britain targets warships in the Firth of Forth; French complete withdrawal from the Saar
+1939-11-04|G|US Neutrality Act of 1939 allows arms sales to belligerents on a cash-and-carry basis
+1939-11-08|G|Georg Elser's bomb explodes in Munich's Bürgerbräukeller minutes after Hitler leaves
+1939-11-15|C|Japanese land at Qinzhou Bay to open the South Guangxi campaign; Nanning falls on 24 November
+1939-11-23|A|British armed merchant cruiser Rawalpindi sunk by Scharnhorst and Gneisenau; a magnetic mine is recovered intact at Shoeburyness
+1939-11-26|E|Soviet-staged shelling at Mainila provides the pretext for war with Finland
+1939-11-30|E|The Soviet Union invades Finland, opening the Winter War
+1939-12-09|W|Corporal Thomas Priday becomes the first British soldier killed in action in France
+1939-12-12|E|Finns defeat a Soviet division at Tolvajärvi, their first major victory
+1939-12-13|A|Battle of the River Plate: three British cruisers engage the Admiral Graf Spee off Uruguay
+1939-12-14|G|The Soviet Union is expelled from the League of Nations
+1939-12-17|A|Admiral Graf Spee is scuttled outside Montevideo
+1939-12-18|W|Battle of Heligoland Bight: heavy Wellington losses turn RAF Bomber Command away from daylight raids
+1939-12-26|C|Chinese Winter Offensive under way across several war zones, lasting into early 1940
+1940-01-08|E|Soviet 44th Division destroyed on the Raate road, ending the Battle of Suomussalmi
+1940-01-08|G|Food rationing begins in Britain with bacon, butter and sugar
+1940-01-10|W|Mechelen incident: a German aircraft carrying invasion plans for the West force-lands in Belgium
+1940-02-01|E|Soviet forces open a massive offensive against the Mannerheim Line
+1940-02-11|E|Red Army breaks through the Mannerheim Line at Summa
+1940-02-16|A|Altmark incident: HMS Cossack frees 299 British prisoners in Norway's Jøssingfjord
+1940-03-12|E|Moscow Peace Treaty ends the Winter War; Finland cedes the Karelian Isthmus and Viipuri
+1940-03-16|A|Luftwaffe raids Scapa Flow; the first British civilian is killed by bombing
+1940-03-18|G|Hitler and Mussolini meet at the Brenner Pass
+1940-03-19|W|RAF bombs the seaplane base at Hörnum on Sylt, the first attack on German soil
+1940-03-21|G|Paul Reynaud replaces Édouard Daladier as French prime minister
+1940-03-30|C|Wang Jingwei's collaborationist government is inaugurated in Nanjing
+1940-04-03|E|NKVD begins the Katyn massacres of about 22,000 Polish officers and officials (April–May)
+1940-04-08|A|HMS Glowworm rams the cruiser Admiral Hipper before being sunk off Norway
+1940-04-09|W|Operation Weserübung: Germany invades Denmark and Norway; the cruiser Blücher is sunk in Oslofjord
+1940-04-10|A|First Battle of Narvik; Skuas sink the cruiser Königsberg at Bergen, the first major warship sunk by dive-bombers
+1940-04-13|A|Second Battle of Narvik: Warspite's force destroys the remaining eight German destroyers
+1940-04-14|W|British troops land at Namsos and Harstad; further landings at Åndalsnes on 17 April
+1940-05-01|W|Allies evacuate central Norway from Åndalsnes and Namsos (1–3 May)
+1940-05-01|C|Battle of Zaoyang–Yichang begins; General Zhang Zizhong is killed on 16 May
+1940-05-10|W|Germany invades the Netherlands, Belgium and Luxembourg; glider troops seize Fort Eben-Emael
+1940-05-10|G|Winston Churchill becomes British prime minister
+1940-05-13|W|Guderian's panzers cross the Meuse at Sedan
+1940-05-14|W|Luftwaffe bombs central Rotterdam; the Netherlands capitulates on 15 May
+1940-05-20|W|German armour reaches the Channel at Abbeville, cutting off the Allied armies in Belgium
+1940-05-21|W|British counter-attack at Arras briefly checks Rommel's division
+1940-05-26|W|Operation Dynamo: evacuation from Dunkirk begins
+1940-05-28|W|Belgium surrenders; Allied forces capture Narvik
+1940-06-04|W|Dunkirk evacuation ends with about 338,000 troops brought to Britain; Churchill's "We shall fight on the beaches" speech
+1940-06-05|W|Fall Rot: Germany attacks south across the Somme and Aisne
+1940-06-08|A|Scharnhorst and Gneisenau sink the carrier Glorious and two destroyers off Norway
+1940-06-10|M|Italy declares war on Britain and France
+1940-06-10|W|Norway capitulates after the Allied withdrawal from Narvik
+1940-06-11|M|Italian aircraft make the first air raid on Malta
+1940-06-12|C|Yichang falls to the Japanese, bringing Chongqing within bombing range from nearby airfields
+1940-06-14|W|German troops enter Paris
+1940-06-15|E|Soviet forces occupy Lithuania; Latvia and Estonia follow on 17 June
+1940-06-17|A|Troopship Lancastria is bombed off Saint-Nazaire with the loss of several thousand lives
+1940-06-18|G|De Gaulle's appeal from London calls on the French to continue resistance
+1940-06-22|W|France signs an armistice with Germany at Compiègne
+1940-06-24|M|Franco-Italian armistice; fighting in France ends on 25 June
+1940-06-28|E|Soviet Union occupies Bessarabia and northern Bukovina from Romania
+1940-06-28|M|Marshal Italo Balbo is shot down by Italian anti-aircraft fire over Tobruk
+1940-06-30|W|German forces occupy the Channel Islands (30 June – 1 July)
+1940-07-03|M|Royal Navy attacks the French fleet at Mers-el-Kébir to prevent its seizure
+1940-07-09|M|Battle of Calabria (Punta Stilo) between the British and Italian fleets
+1940-07-10|W|Battle of Britain begins with attacks on Channel convoys
+1940-07-10|G|French National Assembly grants Pétain full powers; the Vichy regime is founded
+1940-07-16|W|Hitler issues Directive No. 16 for Operation Sea Lion, the invasion of Britain
+1940-07-18|C|Britain closes the Burma Road for three months under Japanese pressure
+1940-07-19|M|Battle of Cape Spada: the Italian cruiser Bartolomeo Colleoni is sunk
+1940-07-19|G|Hitler's "appeal to reason" speech offers Britain peace; it is rejected
+1940-08-03|M|Italy invades British Somaliland
+1940-08-13|W|Adlertag: the Luftwaffe opens its main offensive against RAF airfields
+1940-08-15|W|Heaviest Luftwaffe effort yet, including raids from Norway, with heavy German losses
+1940-08-18|W|"The Hardest Day": heavy raids on Kenley and Biggin Hill
+1940-08-19|M|British complete evacuation of British Somaliland from Berbera
+1940-08-20|G|Churchill's speech: "Never in the field of human conflict was so much owed by so many to so few"
+1940-08-20|C|Communist Eighth Route Army launches the Hundred Regiments Offensive in north China
+1940-08-24|W|German bombs fall on central London; the RAF raids Berlin the following night
+1940-09-02|G|Destroyers-for-bases agreement: 50 US destroyers in exchange for British base leases
+1940-09-07|W|The Blitz begins: the Luftwaffe switches to mass raids on London
+1940-09-13|M|Italian Tenth Army invades Egypt; Sidi Barrani is taken on 16 September
+1940-09-15|W|Battle of Britain Day: two large daylight raids on London are repulsed
+1940-09-16|G|US Selective Training and Service Act introduces peacetime conscription
+1940-09-17|W|Hitler postpones Operation Sea Lion indefinitely
+1940-09-17|A|U-48 sinks the evacuee ship City of Benares; 77 children are among the dead
+1940-09-22|C|Japanese forces enter northern French Indochina (22–26 September)
+1940-09-23|M|Operation Menace: British and Free French fail to take Dakar (23–25 September)
+1940-09-26|G|US embargoes scrap iron and steel exports to Japan
+1940-09-27|G|Germany, Italy and Japan sign the Tripartite Pact
+1940-10-15|W|One of the heaviest London raids of the Blitz on the night of 14–15 October
+1940-10-16|A|Convoys SC 7 and HX 79 lose over 30 ships in wolfpack attacks (16–20 October)
+1940-10-18|C|Burma Road reopened to supplies for China
+1940-10-23|G|Hitler meets Franco at Hendaye; Spain stays out of the war. He meets Pétain at Montoire on 24 October
+1940-10-28|M|Italy invades Greece from Albania
+1940-11-05|G|Roosevelt wins an unprecedented third term
+1940-11-05|A|Armed merchant cruiser Jervis Bay is sunk shielding convoy HX 84 from the Admiral Scheer
+1940-11-11|M|Taranto raid: Swordfish from Illustrious cripple three Italian battleships (11–12 November)
+1940-11-12|G|Molotov visits Berlin; talks on Soviet entry into the Axis collapse (12–13 November)
+1940-11-14|W|Coventry blitz destroys the city centre and cathedral
+1940-11-14|M|Greek counter-offensive drives the Italians back into Albania
+1940-11-19|W|Birmingham suffers its heaviest raids (19–22 November)
+1940-11-20|G|Hungary joins the Tripartite Pact; Romania follows on 23 November and Slovakia on 24 November
+1940-11-22|M|Greeks capture Koritsa in Albania
+1940-11-30|C|Japan formally recognises the Wang Jingwei regime
+1940-12-06|P|German raiders sink shipping off Nauru (6–8 December), disrupting phosphate supplies
+1940-12-06|M|Greeks take Porto Edda; Argyrokastro falls on 8 December
+1940-12-09|M|Operation Compass: British Western Desert Force attacks the Italians in Egypt
+1940-12-10|M|Sidi Barrani retaken; tens of thousands of Italians captured
+1940-12-12|W|Sheffield Blitz (12–15 December)
+1940-12-18|G|Hitler issues Directive No. 21 for Operation Barbarossa
+1940-12-25|A|Admiral Hipper attacks troop convoy WS 5A in the North Atlantic
+1940-12-27|P|German raider Komet shells the phosphate works on Nauru
+1940-12-29|W|"Second Great Fire of London" as incendiary raids devastate the City
+1940-12-29|G|Roosevelt's fireside chat calls the US "the great arsenal of democracy"
+1941-01-03|M|Australian troops attack Bardia; 38,000 Italians surrender by 5 January
+1941-01-06|G|Roosevelt's Four Freedoms speech to Congress
+1941-01-07|C|New Fourth Army Incident: Nationalist troops attack Communist forces in Anhui, wrecking the United Front
+1941-01-10|M|Luftwaffe's X Fliegerkorps heavily damages the carrier Illustrious off Malta
+1941-01-19|M|British forces invade Italian Eritrea from Sudan
+1941-01-22|M|Tobruk captured by Australian and British troops
+1941-01-22|A|Scharnhorst and Gneisenau break out into the Atlantic on Operation Berlin
+1941-02-03|M|Battle of Keren begins in Eritrea
+1941-02-07|M|Italian Tenth Army surrenders after the Battle of Beda Fomm
+1941-02-12|M|Rommel arrives in Tripoli to command German forces in Libya
+1941-02-12|A|Admiral Hipper sinks seven ships of unescorted convoy SLS 64
+1941-02-25|M|British forces take Mogadishu in Italian Somaliland
+1941-03-04|W|Operation Claymore: commando raid on the Lofoten Islands captures Enigma rotors
+1941-03-07|A|U-47 and Günther Prien are lost in the North Atlantic
+1941-03-09|M|Italian Spring Offensive in Albania fails (9–16 March)
+1941-03-11|G|Roosevelt signs the Lend-Lease Act
+1941-03-13|W|Clydebank Blitz destroys much of the town (13–14 March)
+1941-03-17|A|U-boat aces Kretschmer (U-99, captured) and Schepke (U-100, killed) lost in one night
+1941-03-22|A|Scharnhorst and Gneisenau reach Brest after sinking 22 ships
+1941-03-24|M|Rommel attacks at El Agheila, opening his first offensive
+1941-03-25|G|Yugoslavia signs the Tripartite Pact; a Belgrade coup overturns it on 27 March
+1941-03-27|M|Keren falls, opening the way to Asmara
+1941-03-28|M|Battle of Cape Matapan: three Italian heavy cruisers sunk (28–29 March)
+1941-04-01|M|Rashid Ali seizes power in Iraq in a pro-Axis coup
+1941-04-03|M|Rommel retakes Benghazi
+1941-04-06|M|Germany invades Yugoslavia and Greece; Belgrade is bombed. British enter Addis Ababa
+1941-04-10|M|Independent State of Croatia proclaimed; the siege of Tobruk begins on 11 April
+1941-04-13|G|Soviet–Japanese Neutrality Pact signed in Moscow
+1941-04-15|W|Belfast Blitz kills around 900 people
+1941-04-16|W|Heavy London raid on the night of 16–17 April ("The Wednesday")
+1941-04-17|M|Yugoslav army surrenders
+1941-04-20|M|Greek Army of Epirus capitulates; Operation Demon evacuates British forces (24–30 April)
+1941-04-27|M|German troops enter Athens
+1941-05-02|M|Anglo-Iraqi War begins with fighting at RAF Habbaniya
+1941-05-07|C|Battle of South Shanxi: Japanese encircle Chinese forces in the Zhongtiao Mountains
+1941-05-09|A|U-110 captured by HMS Bulldog, yielding an intact Enigma machine and codebooks
+1941-05-10|W|Heaviest London raid of the Blitz (10–11 May); the Commons chamber is destroyed
+1941-05-10|G|Rudolf Hess flies to Scotland on a self-appointed peace mission
+1941-05-15|M|Operation Brevity, a limited British attack at Sollum and Halfaya (15–16 May)
+1941-05-19|M|Duke of Aosta surrenders at Amba Alagi, ending major Italian resistance in East Africa
+1941-05-20|M|Operation Merkur: German airborne invasion of Crete
+1941-05-24|A|HMS Hood is sunk by Bismarck in the Denmark Strait
+1941-05-27|A|Bismarck is sunk after being crippled by Swordfish torpedo aircraft
+1941-05-28|M|Evacuation of Crete begins; it ends on 1 June with heavy naval losses
+1941-05-31|M|Iraqi armistice ends the Anglo-Iraqi War
+1941-06-08|M|Operation Exporter: Allied invasion of Vichy Syria and Lebanon
+1941-06-15|M|Operation Battleaxe fails to relieve Tobruk (15–17 June)
+1941-06-22|E|Operation Barbarossa: Germany and its allies invade the Soviet Union; the Brest fortress is besieged
+1941-06-23|E|Battle of Brody, the largest tank battle of 1941 (23–30 June)
+1941-06-25|G|Finland enters the war after Soviet air raids, beginning the Continuation War
+1941-06-28|E|Minsk falls; the Białystok–Minsk pocket yields over 300,000 prisoners
+1941-07-03|E|Stalin's first wartime radio address calls for a scorched-earth policy
+1941-07-10|E|Battle of Smolensk begins (10 July – 10 September)
+1941-07-14|M|Armistice of Saint-Jean-d'Acre ends the Syria–Lebanon campaign
+1941-07-24|C|Japan occupies southern French Indochina (24–28 July)
+1941-07-26|G|US freezes Japanese assets; a full oil embargo follows on 1 August
+1941-08-01|C|American Volunteer Group ("Flying Tigers") formally organised in Burma
+1941-08-03|E|Uman pocket closed; over 100,000 Soviet soldiers captured (3–8 August)
+1941-08-14|G|Churchill and Roosevelt issue the Atlantic Charter
+1941-08-18|W|Butt Report reveals only a third of RAF bombers get within five miles of their targets
+1941-08-21|W|Pierre Georges shoots a German naval cadet at Barbès metro in Paris, starting the hostage-reprisal cycle
+1941-08-21|A|Operation Dervish, the first Arctic convoy, sails for Arkhangelsk
+1941-08-25|M|Britain and the Soviet Union invade Iran
+1941-08-28|E|Soviet Baltic Fleet evacuates Tallinn with heavy losses
+1941-09-04|A|USS Greer incident; Roosevelt orders "shoot on sight" on 11 September
+1941-09-06|C|Second Battle of Changsha begins
+1941-09-08|E|Germans take Shlisselburg; the siege of Leningrad begins
+1941-09-09|A|Convoy SC 42 loses 16 ships to a wolfpack off Greenland (9–16 September)
+1941-09-19|E|Kiev falls; the encirclement east of the city yields over 600,000 prisoners by 26 September
+1941-09-29|E|Babi Yar massacre: over 33,000 Jews murdered outside Kiev (29–30 September)
+1941-09-30|E|Operation Typhoon, the drive on Moscow, begins
+1941-10-07|E|Vyazma and Bryansk pockets closed, trapping hundreds of thousands of Soviet troops
+1941-10-16|E|Panic in Moscow as government offices evacuate to Kuibyshev; Odessa is evacuated by sea
+1941-10-17|A|USS Kearny torpedoed off Iceland, the first US warship hit
+1941-10-22|W|Germans shoot 27 hostages at Châteaubriant in reprisal for the killing of an officer at Nantes
+1941-10-30|E|Siege of Sevastopol begins
+1941-10-31|A|USS Reuben James sunk by U-552, the first US warship lost
+1941-11-07|E|Red Square parade: troops march straight to the front
+1941-11-07|W|RAF loses 37 bombers in a night raid on Berlin and other targets
+1941-11-14|M|Carrier Ark Royal sinks after being torpedoed by U-81 the previous day
+1941-11-15|E|Second phase of Typhoon; German spearheads close on Moscow
+1941-11-18|M|Operation Crusader: Eighth Army attacks to relieve Tobruk
+1941-11-19|P|HMAS Sydney and the German raider Kormoran sink each other off Western Australia
+1941-11-22|E|Ice road across Lake Ladoga ("Road of Life") begins supplying Leningrad
+1941-11-25|M|Battleship Barham torpedoed and sunk by U-331
+1941-11-26|P|Japanese carrier striking force sails from Hitokappu Bay
+1941-11-26|G|Hull note sets out US terms for a settlement with Japan
+1941-11-29|E|Red Army retakes Rostov, the first major German withdrawal
+1941-12-05|E|Soviet counter-offensive opens before Moscow
+1941-12-07|P|Japanese carrier aircraft attack Pearl Harbor; landings begin in Malaya at Kota Bharu and in Thailand
+1941-12-07|M|Axis siege of Tobruk lifted (7–10 December)
+1941-12-08|P|Japanese aircraft destroy much of the US air force on Luzon at Clark Field
+1941-12-08|G|US and Britain declare war on Japan
+1941-12-09|E|Red Army retakes Tikhvin
+1941-12-10|P|Prince of Wales and Repulse sunk by Japanese aircraft off Malaya; Guam surrenders
+1941-12-11|G|Germany and Italy declare war on the United States
+1941-12-11|P|Wake Island garrison repulses the first Japanese landing; British defeated at Jitra in Malaya
+1941-12-14|A|Convoy HG 76 battle; escort carrier Audacity is sunk but five U-boats are destroyed
+1941-12-16|P|Japanese land at Miri in British Borneo
+1941-12-19|M|Italian human torpedoes cripple the battleships Queen Elizabeth and Valiant at Alexandria
+1941-12-22|P|Main Japanese landings in the Philippines at Lingayen Gulf
+1941-12-22|G|Arcadia Conference opens in Washington; "Germany first" is confirmed
+1941-12-23|P|Wake Island surrenders
+1941-12-24|C|Third Battle of Changsha begins; Japanese are repulsed by mid-January
+1941-12-25|C|Hong Kong surrenders ("Black Christmas")
+1941-12-26|P|Manila declared an open city; US–Filipino forces withdraw to Bataan
+1941-12-26|E|Soviet amphibious landings on the Kerch peninsula
+1941-12-27|W|Operation Archery: commando raid on Vågsøy, Norway
+1942-01-01|G|Twenty-six nations sign the Declaration by United Nations
+1942-01-02|P|Japanese occupy Manila
+1942-01-07|P|Battle of Bataan begins
+1942-01-08|E|Soviet Rzhev–Vyazma offensive begins as part of a general winter counter-offensive
+1942-01-11|P|Japan invades the Dutch East Indies at Tarakan and Manado
+1942-01-13|A|Operation Drumbeat: U-boats open a campaign off the US east coast
+1942-01-20|G|Wannsee Conference coordinates the "Final Solution"
+1942-01-20|C|Japanese Fifteenth Army invades Burma in strength from Thailand
+1942-01-21|M|Rommel's counter-offensive begins; Benghazi falls on 29 January
+1942-01-23|P|Japanese capture Rabaul in New Britain
+1942-01-24|P|US destroyers raid Japanese transports at Balikpapan
+1942-01-31|P|Commonwealth forces withdraw into Singapore and blow the causeway
+1942-02-01|P|US carriers raid the Marshall and Gilbert Islands
+1942-02-01|A|U-boats adopt four-rotor Enigma, blacking out Allied codebreaking for most of the year
+1942-02-08|P|Japanese troops land on Singapore island
+1942-02-08|E|German II Corps encircled at Demyansk; supplied by air for over two months
+1942-02-11|A|Channel Dash: Scharnhorst, Gneisenau and Prinz Eugen run from Brest to Germany (11–13 February)
+1942-02-14|P|Japanese paratroopers attack Palembang in Sumatra
+1942-02-15|P|Singapore surrenders; about 80,000 Commonwealth troops go into captivity
+1942-02-19|P|Japanese carrier aircraft bomb Darwin
+1942-02-23|C|Sittang Bridge blown with much of the 17th Indian Division still on the far bank
+1942-02-27|P|Battle of the Java Sea: the ABDA fleet is destroyed
+1942-02-27|W|Operation Biting: paratroopers seize radar components at Bruneval (27–28 February)
+1942-03-01|P|Battle of Sunda Strait: USS Houston and HMAS Perth are sunk
+1942-03-08|C|Rangoon falls to the Japanese
+1942-03-08|P|Dutch East Indies surrender on Java; Japanese land at Lae and Salamaua in New Guinea
+1942-03-10|P|US carrier aircraft attack the Japanese at Lae and Salamaua
+1942-03-11|P|MacArthur leaves Corregidor for Australia
+1942-03-19|C|Chinese 200th Division fights at Toungoo in Burma (19–30 March)
+1942-03-22|M|Second Battle of Sirte: British escorts hold off the Italian fleet from a Malta convoy
+1942-03-28|W|St Nazaire raid wrecks the only Atlantic dry dock able to take Tirpitz; RAF firebombs Lübeck
+1942-04-01|C|Airlift over "the Hump" from India to China begins
+1942-04-05|C|Japanese carrier raid on Colombo; Trincomalee is attacked and HMS Hermes sunk on 9 April
+1942-04-09|P|Bataan surrenders; the Death March to Camp O'Donnell begins
+1942-04-15|M|King George VI awards the George Cross to Malta
+1942-04-17|C|Battle of Yenangyaung in the Burmese oilfields
+1942-04-18|P|Doolittle Raid: B-25s from USS Hornet bomb Tokyo
+1942-04-29|C|Lashio falls, cutting the Burma Road
+1942-05-06|P|Corregidor surrenders
+1942-05-07|P|Battle of the Coral Sea (7–8 May); the Port Moresby invasion is called off
+1942-05-08|E|Operation Trappenjagd clears the Kerch peninsula (8–19 May)
+1942-05-12|E|Second Battle of Kharkov: Soviet offensive ends in encirclement (12–28 May)
+1942-05-15|C|Zhejiang–Jiangxi campaign begins in retaliation for the Doolittle Raid
+1942-05-20|C|Retreat from Burma ends as the last British and Indian troops reach Imphal
+1942-05-22|G|Mexico declares war on the Axis after U-boats sink its tankers
+1942-05-26|M|Battle of Gazala begins
+1942-05-26|G|Anglo-Soviet Treaty signed in London
+1942-05-27|W|Reinhard Heydrich fatally wounded by Czechoslovak parachutists in Prague
+1942-05-30|W|First RAF "thousand-bomber raid" on Cologne
+1942-06-03|P|Japanese carrier aircraft attack Dutch Harbor in the Aleutians
+1942-06-04|P|Battle of Midway: four Japanese carriers sunk (4–7 June)
+1942-06-07|P|Japanese occupy Kiska and Attu in the Aleutians
+1942-06-07|E|Final German assault on Sevastopol begins
+1942-06-10|W|Lidice destroyed in reprisal for Heydrich's assassination
+1942-06-11|M|Free French withdraw from Bir Hakeim after a 16-day stand
+1942-06-12|M|Operations Harpoon and Vigorous: twin convoys to Malta; only two ships get through
+1942-06-21|M|Tobruk falls to Rommel with 33,000 prisoners
+1942-06-28|E|Case Blue: German summer offensive towards Stalingrad and the Caucasus begins
+1942-07-01|M|First Battle of El Alamein halts Rommel's advance (1–27 July)
+1942-07-04|E|Sevastopol falls
+1942-07-04|A|Convoy PQ 17 ordered to scatter; 24 of 35 merchant ships are sunk
+1942-07-06|E|Germans reach Voronezh
+1942-07-16|W|Vel d'Hiv round-up: over 13,000 Jews arrested in Paris
+1942-07-21|P|Japanese land near Buna and Gona; the Kokoda Track campaign begins
+1942-07-22|E|Mass deportations from the Warsaw ghetto to Treblinka begin
+1942-07-23|E|Rostov falls; Hitler's Directive 45 splits the offensive between Stalingrad and the Caucasus
+1942-07-28|E|Stalin issues Order No. 227, "Not one step back"
+1942-08-07|P|US Marines land on Guadalcanal and Tulagi
+1942-08-08|C|Congress launches the Quit India movement; its leaders are arrested the next day
+1942-08-09|P|Battle of Savo Island: four Allied cruisers sunk
+1942-08-09|E|German forces take the oil town of Maikop, its wells wrecked
+1942-08-10|M|Operation Pedestal: the tanker Ohio reaches Malta on 15 August
+1942-08-12|G|Churchill meets Stalin in Moscow
+1942-08-13|M|Montgomery takes command of Eighth Army
+1942-08-17|W|US Eighth Air Force flies its first heavy-bomber raid, on Rouen
+1942-08-17|P|Carlson's Raiders attack Makin Atoll
+1942-08-19|W|Dieppe raid: most of the Canadian landing force is killed or captured
+1942-08-21|P|Battle of the Tenaru: first Japanese counter-attack on Guadalcanal destroyed
+1942-08-21|E|German mountain troops plant the swastika flag on Mount Elbrus
+1942-08-22|G|Brazil declares war on Germany and Italy
+1942-08-23|E|Massive Luftwaffe raid on Stalingrad; Sixth Army reaches the Volga north of the city
+1942-08-24|P|Battle of the Eastern Solomons (24–25 August)
+1942-08-25|P|Japanese land at Milne Bay; they are defeated by early September
+1942-08-30|M|Battle of Alam Halfa: Rommel's last offensive in Egypt is stopped
+1942-09-12|P|Battle of Edson's Ridge on Guadalcanal (12–14 September)
+1942-09-12|A|Laconia incident: U-156 sinks a troopship carrying Italian POWs and is then attacked while rescuing survivors
+1942-09-13|E|Germans storm central Stalingrad and Mamayev Kurgan
+1942-09-13|A|Convoy PQ 18 fights through to Arkhangelsk under escort-carrier cover
+1942-09-15|P|Carrier USS Wasp sunk by submarine I-19
+1942-09-16|P|Japanese advance on Kokoda Track halted at Ioribaiwa within sight of Port Moresby
+1942-10-11|P|Battle of Cape Esperance (11–12 October)
+1942-10-13|P|Battleships Kongo and Haruna bombard Henderson Field
+1942-10-14|E|German assault on the Stalingrad Tractor Factory
+1942-10-23|M|Second Battle of El Alamein begins
+1942-10-23|P|Battle for Henderson Field (23–26 October)
+1942-10-26|P|Battle of the Santa Cruz Islands: USS Hornet sunk
+1942-10-30|A|Documents recovered from U-559 help break the four-rotor naval Enigma
+1942-11-02|P|Australians retake Kokoda
+1942-11-04|M|Rommel's army retreats from El Alamein
+1942-11-08|M|Operation Torch: Allied landings in Morocco and Algeria
+1942-11-10|M|Admiral Darlan orders a ceasefire in French North Africa
+1942-11-11|W|Case Anton: Germany and Italy occupy Vichy France
+1942-11-12|P|Naval Battle of Guadalcanal (12–15 November)
+1942-11-13|M|Eighth Army retakes Tobruk
+1942-11-16|P|Allied assault on Buna–Gona begins
+1942-11-19|E|Operation Uranus: Soviet counter-offensive at Stalingrad
+1942-11-20|M|Eighth Army enters Benghazi
+1942-11-23|E|Soviet pincers meet at Kalach, encircling Sixth Army
+1942-11-25|E|Operation Mars against the Rzhev salient fails with heavy losses
+1942-11-27|W|French fleet scuttled at Toulon
+1942-11-30|P|Battle of Tassafaronga
+1942-12-01|M|Germans counter-attack at Tebourba in Tunisia (1–3 December)
+1942-12-09|P|Australians take Gona
+1942-12-12|E|Operation Winter Storm: Manstein tries to relieve Stalingrad
+1942-12-16|E|Operation Little Saturn crushes the Italian Eighth Army on the Don
+1942-12-17|G|Allied declaration condemns the extermination of Europe's Jews
+1942-12-17|C|First Arakan offensive begins in Burma
+1942-12-22|M|Battle of Longstop Hill ends the Allied drive on Tunis (22–25 December)
+1942-12-24|E|Winter Storm halted; Soviet tanks raid Tatsinskaya airfield
+1942-12-24|M|Admiral Darlan assassinated in Algiers
+1942-12-31|A|Battle of the Barents Sea: British destroyers fend off Hipper and Lützow
+1942-12-31|P|Imperial conference decides to abandon Guadalcanal
+1943-01-02|P|Buna captured
+1943-01-10|E|Operation Ring: final Soviet assault on the Stalingrad pocket
+1943-01-12|E|Operation Iskra: land corridor to Leningrad opened on 18 January
+1943-01-14|G|Casablanca Conference (14–24 January) demands unconditional surrender
+1943-01-20|M|Axis Case White offensive against Tito's partisans begins (Battle of the Neretva)
+1943-01-22|P|Sanananda falls, ending the Papuan campaign
+1943-01-23|M|Eighth Army enters Tripoli
+1943-01-27|W|US bombers attack Wilhelmshaven, the first American raid on Germany
+1943-01-29|P|Battle of Rennell Island (29–30 January)
+1943-01-31|E|Paulus surrenders at Stalingrad; the northern pocket surrenders on 2 February
+1943-02-07|P|Japanese complete their evacuation of Guadalcanal
+1943-02-08|E|Red Army liberates Kursk
+1943-02-14|M|Battle of Kasserine Pass begins at Sidi Bou Zid (14–22 February)
+1943-02-14|E|Red Army retakes Rostov; Kharkov follows on 16 February
+1943-02-14|C|Wingate's Chindits cross the Chindwin on Operation Longcloth
+1943-02-19|E|Manstein's counterstroke begins in the Donbas
+1943-02-22|W|Hans and Sophie Scholl of the White Rose executed in Munich
+1943-03-01|E|Germans evacuate the Rzhev salient (Operation Büffel)
+1943-03-02|P|Battle of the Bismarck Sea: a Japanese convoy is destroyed (2–4 March)
+1943-03-06|M|Rommel's attack at Medenine is repulsed
+1943-03-15|E|Germans retake Kharkov; Belgorod falls on 18 March
+1943-03-16|A|Convoys HX 229 and SC 122 lose 22 ships, the largest convoy battle of the war
+1943-03-20|M|Eighth Army attacks the Mareth Line
+1943-04-06|M|Battle of Wadi Akarit
+1943-04-13|G|Germany announces the discovery of the Katyn graves
+1943-04-18|P|Admiral Yamamoto killed when US fighters shoot down his aircraft over Bougainville
+1943-04-19|E|Warsaw Ghetto Uprising begins; crushed by 16 May
+1943-04-29|A|Convoy ONS 5 battle turns in the escorts' favour (29 April – 6 May)
+1943-05-07|M|Allies take Tunis and Bizerte
+1943-05-11|P|US troops land on Attu
+1943-05-13|M|Axis forces in Tunisia surrender; about 250,000 prisoners
+1943-05-15|M|Battle of the Sutjeska: Tito's partisans break out of encirclement
+1943-05-16|W|Dambusters raid breaches the Möhne and Edersee dams
+1943-05-24|A|Dönitz withdraws U-boats from the North Atlantic after "Black May"
+1943-05-12|C|Western Hubei campaign; Chinese defend the Yangtze gorges approach to Chongqing
+1943-05-30|P|Attu recaptured after a final Japanese banzai charge
+1943-06-11|M|Pantelleria surrenders after bombardment
+1943-06-21|W|Jean Moulin arrested by the Gestapo near Lyon
+1943-06-30|P|Operation Cartwheel: landings on Rendova and at Nassau Bay
+1943-07-05|E|Battle of Kursk: Operation Citadel begins
+1943-07-06|P|Battle of Kula Gulf
+1943-07-10|M|Operation Husky: Allied invasion of Sicily
+1943-07-12|E|Tank battle at Prokhorovka; Soviet Operation Kutuzov strikes at Orel
+1943-07-13|P|Battle of Kolombangara
+1943-07-19|M|Allied bombers attack Rome's rail yards
+1943-07-24|W|Operation Gomorrah: the firestorm raids on Hamburg (24 July – 3 August)
+1943-07-25|M|Mussolini is deposed and arrested
+1943-08-01|M|Operation Tidal Wave: low-level US raid on the Ploiești oil refineries
+1943-08-03|E|Operation Rumyantsev towards Belgorod and Kharkov
+1943-08-05|E|Orel and Belgorod liberated; Moscow fires its first victory salute
+1943-08-05|P|US forces capture Munda airfield on New Georgia
+1943-08-15|P|Landings on Vella Lavella; Allies land on Kiska to find it abandoned
+1943-08-17|M|Allies enter Messina; Sicily campaign ends
+1943-08-17|W|US raid on Schweinfurt–Regensburg; RAF bombs Peenemünde that night
+1943-08-17|G|Quebec Conference (Quadrant) confirms May 1944 for Overlord
+1943-08-23|E|Kharkov liberated for the last time
+1943-08-25|C|South East Asia Command created under Mountbatten; the Bengal famine is at its height
+1943-09-03|M|Operation Baytown: British cross to Calabria
+1943-09-04|P|Australians land near Lae; paratroopers drop at Nadzab on 5 September
+1943-09-08|M|Italian armistice announced
+1943-09-08|E|Stalino in the Donbas liberated
+1943-09-09|M|Operation Avalanche: Allied landings at Salerno
+1943-09-10|M|German troops occupy Rome
+1943-09-12|M|German commandos free Mussolini from Gran Sasso
+1943-09-16|P|Lae captured
+1943-09-21|M|Germans massacre the Italian Acqui Division on Cephalonia
+1943-09-22|A|Operation Source: midget submarines damage Tirpitz in Kaafjord
+1943-09-22|P|Australians land at Finschhafen
+1943-09-24|E|Red Army crosses the Dnieper; the Bukrin bridgehead is taken
+1943-09-25|E|Smolensk liberated
+1943-10-01|M|Allies enter Naples
+1943-10-03|M|Germans recapture Kos in the Dodecanese
+1943-10-04|M|Corsica liberated by Free French forces
+1943-10-06|P|Naval Battle of Vella Lavella
+1943-10-08|A|Portugal agrees to Allied use of bases in the Azores
+1943-10-09|E|Germans complete evacuation of the Kuban bridgehead
+1943-10-12|M|Allied crossing of the Volturno
+1943-10-13|M|Italy declares war on Germany
+1943-10-14|W|"Black Thursday": 60 US bombers lost on the second Schweinfurt raid
+1943-10-14|E|Sobibor prisoners revolt; Zaporizhzhia liberated
+1943-10-19|G|Moscow Conference of foreign ministers (19–30 October)
+1943-10-21|C|Subhas Chandra Bose proclaims the Provisional Government of Free India
+1943-10-25|E|Dnipropetrovsk liberated
+1943-11-01|P|US Marines land at Empress Augusta Bay on Bougainville; a naval battle follows on 2 November
+1943-11-02|C|Battle of Changde begins (2 November – 20 December)
+1943-11-05|P|US carrier strike on Rabaul
+1943-11-05|G|Greater East Asia Conference in Tokyo
+1943-11-06|E|Kiev liberated
+1943-11-12|M|Germans invade Leros (12–16 November)
+1943-11-18|W|RAF begins the Battle of Berlin
+1943-11-19|E|German counter-attack retakes Zhitomir
+1943-11-20|P|US landings on Tarawa and Makin
+1943-11-22|G|Cairo Conference with Chiang Kai-shek (22–26 November)
+1943-11-28|G|Tehran Conference: Churchill, Roosevelt and Stalin meet (28 November – 1 December)
+1943-12-02|M|German air raid on Bari sinks 17 ships, one carrying mustard gas
+1943-12-08|M|Battle of San Pietro (8–17 December)
+1943-12-15|P|US landings at Arawe, New Britain
+1943-12-20|M|Canadians fight for Ortona (20–28 December)
+1943-12-24|E|Zhitomir–Berdichev offensive opens
+1943-12-24|G|Eisenhower named Supreme Allied Commander for Overlord
+1943-12-26|A|Battle of the North Cape: Scharnhorst sunk
+1943-12-26|P|US Marines land at Cape Gloucester, New Britain
+1944-01-14|E|Leningrad–Novgorod offensive begins
+1944-01-17|M|First Battle of Monte Cassino begins
+1944-01-22|M|Operation Shingle: Allied landings at Anzio
+1944-01-24|E|Korsun–Cherkassy pocket formed (24 January – 16 February)
+1944-01-27|E|Siege of Leningrad fully lifted after 872 days
+1944-01-31|P|Operation Flintlock: landings on Kwajalein and Majuro
+1944-02-05|C|Battle of the Admin Box in Arakan: Japanese offensive defeated (5–23 February)
+1944-02-08|E|Soviet forces retake Nikopol
+1944-02-15|M|Allied bombers destroy the Monte Cassino monastery
+1944-02-17|P|Operation Hailstone: carrier raid wrecks Truk; landings on Eniwetok
+1944-02-20|W|"Big Week": USAAF offensive against German aircraft production (20–25 February)
+1944-02-22|E|Krivoi Rog liberated
+1944-02-29|P|US landings in the Admiralty Islands
+1944-03-05|C|Operation Thursday: Chindits fly into Burma behind Japanese lines
+1944-03-05|E|Uman–Botoşani offensive begins
+1944-03-06|W|First major US daylight raid on Berlin
+1944-03-08|C|Japanese U-Go offensive towards Imphal begins
+1944-03-15|M|Third Battle of Cassino
+1944-03-19|E|Germany occupies Hungary (Operation Margarethe)
+1944-03-24|C|Orde Wingate killed in an air crash
+1944-03-30|W|Nuremberg raid: RAF loses 95 bombers, its worst single night
+1944-04-03|A|Operation Tungsten: Fleet Air Arm attacks Tirpitz
+1944-04-04|C|Siege of Kohima begins
+1944-04-08|E|Soviet Crimean offensive begins
+1944-04-10|E|Odessa liberated
+1944-04-17|C|Operation Ichi-Go, Japan's largest offensive in China, begins
+1944-04-22|P|US landings at Hollandia and Aitape in New Guinea
+1944-05-09|E|Sevastopol liberated; Crimea cleared by 12 May
+1944-05-11|M|Operation Diadem: Allied offensive against the Gustav Line
+1944-05-15|E|Mass deportations of Hungarian Jews to Auschwitz begin
+1944-05-17|C|Merrill's Marauders and Chinese troops seize Myitkyina airfield
+1944-05-17|P|US landings at Wakde
+1944-05-18|M|Polish troops take Monte Cassino
+1944-05-23|M|Allied breakout from Anzio
+1944-05-25|M|German airborne raid on Drvar narrowly misses Tito
+1944-05-27|P|US landings on Biak
+1944-06-04|M|Allies enter Rome
+1944-06-04|A|U-505 captured at sea by a US escort-carrier group
+1944-06-06|W|D-Day: Allied landings in Normandy
+1944-06-10|W|SS massacre 643 villagers at Oradour-sur-Glane
+1944-06-10|E|Soviet offensive against Finland on the Karelian Isthmus
+1944-06-13|W|First V-1 flying bombs fall on London
+1944-06-15|P|US landings on Saipan
+1944-06-16|C|B-29s from Chengdu bomb the Yawata steelworks, the first raid on Japan since Doolittle
+1944-06-18|C|Changsha falls to Ichi-Go
+1944-06-19|P|Battle of the Philippine Sea (19–20 June)
+1944-06-19|W|Channel storm wrecks the American Mulberry harbour
+1944-06-22|E|Operation Bagration opens against Army Group Centre
+1944-06-22|C|Imphal–Kohima road reopened; the siege of Hengyang begins
+1944-06-26|W|Cherbourg falls
+1944-07-01|G|Bretton Woods Conference opens
+1944-07-03|E|Minsk liberated
+1944-07-07|P|Largest banzai charge of the war on Saipan; island declared secure 9 July
+1944-07-08|W|Operation Charnwood takes northern Caen (8–9 July)
+1944-07-13|E|Vilnius liberated; Lvov–Sandomierz offensive begins
+1944-07-18|W|Operation Goodwood east of Caen
+1944-07-18|G|Tojo government resigns
+1944-07-20|W|July plot: Stauffenberg's bomb fails to kill Hitler
+1944-07-21|P|US landings on Guam
+1944-07-24|P|US landings on Tinian
+1944-07-24|E|Majdanek liberated
+1944-07-25|W|Operation Cobra: US breakout from Normandy
+1944-08-01|E|Warsaw Uprising begins
+1944-08-03|C|Myitkyina town captured
+1944-08-04|M|Allies reach Florence
+1944-08-07|W|German Mortain counter-attack (Operation Lüttich)
+1944-08-08|C|Hengyang falls after a 47-day siege
+1944-08-10|P|Guam declared secure
+1944-08-15|W|Operation Dragoon: Allied landings in southern France
+1944-08-20|E|Jassy–Kishinev offensive
+1944-08-21|W|Falaise pocket closed
+1944-08-21|G|Dumbarton Oaks Conference plans the United Nations
+1944-08-23|E|Romania changes sides after King Michael's coup
+1944-08-25|W|Paris liberated
+1944-08-25|M|Operation Olive: Allied assault on the Gothic Line
+1944-08-29|E|Slovak National Uprising
+1944-09-03|W|Brussels liberated; Antwerp taken on 4 September
+1944-09-04|E|Finland–Soviet ceasefire
+1944-09-05|E|Soviet Union declares war on Bulgaria
+1944-09-08|W|First V-2 rockets hit London
+1944-09-12|G|Second Quebec Conference (Octagon)
+1944-09-15|P|US landings on Peleliu and Morotai
+1944-09-17|W|Operation Market Garden
+1944-09-19|W|Battle of the Hürtgen Forest begins
+1944-09-19|E|Moscow Armistice with Finland
+1944-09-21|M|Canadians take Rimini
+1944-09-25|W|Evacuation of Arnhem
+1944-10-02|W|Battle of the Scheldt begins
+1944-10-02|E|Warsaw Uprising surrenders
+1944-10-06|E|Battle of Debrecen
+1944-10-09|G|Churchill and Stalin's "percentages agreement" in Moscow
+1944-10-12|M|Germans leave Athens; British land in Greece
+1944-10-13|E|Riga liberated
+1944-10-15|E|Horthy removed in Hungary; Arrow Cross takes power
+1944-10-16|E|Soviets enter East Prussia
+1944-10-19|C|Stilwell recalled from China
+1944-10-20|P|US landings on Leyte
+1944-10-20|E|Belgrade liberated
+1944-10-21|W|Aachen surrenders
+1944-10-23|P|Battle of Leyte Gulf (23–26 October)
+1944-10-25|P|First organised kamikaze attacks
+1944-11-07|G|Roosevelt elected to a fourth term
+1944-11-08|W|Patton's Lorraine offensive; Walcheren resistance ends
+1944-11-10|C|Guilin and Liuzhou fall to Ichi-Go
+1944-11-12|A|Tirpitz sunk by RAF Lancasters
+1944-11-23|W|French armour liberates Strasbourg
+1944-11-24|P|First B-29 raid on Tokyo from the Marianas
+1944-11-28|W|First convoy reaches Antwerp
+1944-12-03|M|Fighting breaks out in Athens (Dekemvriana)
+1944-12-07|P|US landing at Ormoc Bay, Leyte
+1944-12-15|P|US landings on Mindoro
+1944-12-16|W|Battle of the Bulge: German offensive through the Ardennes begins
+1944-12-17|W|Malmedy massacre: Waffen-SS troops shoot 84 US prisoners
+1944-12-22|W|McAuliffe replies "Nuts!" at Bastogne
+1944-12-26|W|Patton relieves Bastogne
+1944-12-26|E|Budapest encircled
+1944-12-31|W|Operation Nordwind, the last German offensive in the West, opens in Alsace
+1945-01-01|W|Operation Bodenplatte: Luftwaffe strikes Allied airfields and loses about 300 aircraft
+1945-01-09|P|US Sixth Army lands at Lingayen Gulf on Luzon
+1945-01-12|E|Vistula–Oder offensive opens from the bridgeheads in Poland
+1945-01-13|E|Soviet East Prussian offensive begins
+1945-01-17|E|Warsaw liberated
+1945-01-19|E|Kraków liberated
+1945-01-25|W|Battle of the Bulge ends with the front restored
+1945-01-27|E|Soviet troops liberate Auschwitz, finding some 7,000 surviving prisoners
+1945-01-28|C|Ledo and Burma roads linked; the first convoy crosses into China
+1945-01-30|E|Soviet submarine S-13 sinks the refugee ship Wilhelm Gustloff; over 9,000 die
+1945-02-03|P|Battle of Manila begins; about 100,000 civilians die in a month
+1945-02-04|G|Yalta Conference (4–11 February) settles post-war zones and Soviet entry into the Pacific war
+1945-02-04|C|First overland convoy since 1942 reaches Kunming
+1945-02-08|W|Operation Veritable: Canadian and British offensive through the Reichswald
+1945-02-13|W|RAF and USAAF bomb Dresden (13–15 February)
+1945-02-13|E|Budapest falls after a 50-day siege
+1945-02-16|P|US paratroopers and infantry land on Corregidor
+1945-02-19|P|US Marines land on Iwo Jima
+1945-02-23|P|US flag raised on Mount Suribachi
+1945-02-23|W|Operation Grenade: US Ninth Army crosses the Roer
+1945-02-23|E|Poznań fortress falls
+1945-03-03|C|British take Meiktila, cutting the Japanese supply line in central Burma
+1945-03-03|P|Manila declared secure
+1945-03-06|E|Operation Spring Awakening: last German offensive, at Lake Balaton (6–15 March)
+1945-03-07|W|US troops seize the Ludendorff Bridge over the Rhine at Remagen
+1945-03-09|P|Operation Meetinghouse: B-29 firebombing of Tokyo kills about 100,000 (9–10 March)
+1945-03-18|E|Kolberg falls to Soviet and Polish troops
+1945-03-20|C|Mandalay taken; Fort Dufferin falls
+1945-03-22|W|Patton crosses the Rhine at Oppenheim
+1945-03-23|W|Operations Plunder and Varsity: Montgomery's Rhine crossing and airborne drop (23–24 March)
+1945-03-26|P|Iwo Jima declared secure after a final Japanese attack
+1945-03-27|C|Aung San's Burma National Army turns on the Japanese
+1945-04-01|P|Operation Iceberg: US landings on Okinawa
+1945-04-01|W|US armies close the Ruhr pocket at Lippstadt
+1945-04-06|P|First massed kamikaze attack (Kikusui No. 1) off Okinawa
+1945-04-07|P|Battleship Yamato sunk by US carrier aircraft on its one-way sortie
+1945-04-09|E|Königsberg surrenders
+1945-04-09|M|Final Allied offensive in Italy (Operation Grapeshot)
+1945-04-09|C|Battle of West Hunan: the last major Japanese offensive in China is defeated
+1945-04-11|W|US troops reach the Elbe at Magdeburg; Buchenwald liberated
+1945-04-12|G|Roosevelt dies; Truman becomes president
+1945-04-13|E|Vienna falls to the Red Army
+1945-04-15|W|British troops liberate Bergen-Belsen
+1945-04-16|E|Battle of Berlin begins with the assault on the Seelow Heights
+1945-04-18|W|Ruhr pocket surrenders; over 300,000 prisoners
+1945-04-21|M|Polish and US troops enter Bologna
+1945-04-25|E|US and Soviet troops meet on the Elbe at Torgau; Berlin is encircled
+1945-04-25|M|General insurrection by Italian partisans in the north
+1945-04-25|G|San Francisco Conference opens to draft the UN Charter
+1945-04-28|M|Mussolini executed by partisans at Giulino di Mezzegra
+1945-04-29|W|US troops liberate Dachau
+1945-04-29|M|German surrender in Italy signed at Caserta, effective 2 May
+1945-04-30|E|Hitler dies by suicide in the Führerbunker; the Soviet flag is raised over the Reichstag
+1945-05-01|P|Australian landings on Tarakan, Borneo
+1945-05-01|M|Yugoslav partisans enter Trieste
+1945-05-02|E|Berlin garrison surrenders
+1945-05-03|C|Operation Dracula: Rangoon retaken
+1945-05-04|W|German forces in the Netherlands, north-west Germany and Denmark surrender at Lüneburg Heath
+1945-05-04|A|Dönitz orders U-boats to cease operations
+1945-05-05|E|Prague uprising against the German occupation
+1945-05-06|A|U-853 sunk off Rhode Island, among the last U-boats lost
+1945-05-07|W|Jodl signs the unconditional surrender at Reims
+1945-05-08|G|VE Day; a second surrender is signed in Berlin
+1945-05-09|E|Red Army enters Prague; the Courland pocket surrenders
+1945-05-23|G|Dönitz's Flensburg government is arrested
+1945-05-29|P|US Marines take Shuri Castle on Okinawa
+1945-06-10|P|Australian landings at Brunei Bay
+1945-06-22|P|Organised resistance on Okinawa ends
+1945-07-01|P|Australian landings at Balikpapan, the last major Allied amphibious assault
+1945-07-16|G|Trinity: first atomic bomb test in New Mexico
+1945-07-17|G|Potsdam Conference opens (17 July – 2 August)
+1945-07-20|C|Japanese Twenty-Eighth Army attempts a breakout across the Sittang
+1945-07-26|G|Potsdam Declaration calls for Japan's surrender; Labour's landslide makes Attlee prime minister
+1945-07-30|P|USS Indianapolis sunk by I-58 after delivering bomb components to Tinian
+1945-08-06|P|Atomic bomb dropped on Hiroshima
+1945-08-08|G|The Soviet Union declares war on Japan
+1945-08-09|P|Atomic bomb dropped on Nagasaki
+1945-08-09|C|Soviet invasion of Manchuria
+1945-08-15|P|Emperor Hirohito's broadcast announces Japan's surrender
+1945-08-18|P|Soviet landing on Shumshu opens the Kuril Islands operation
+1945-08-20|C|Soviet forces take Harbin; Kwantung Army surrenders
+1945-08-28|P|First US occupation forces land at Atsugi
+1945-09-02|P|Japan signs the instrument of surrender aboard USS Missouri in Tokyo Bay
+1945-09-09|C|Japanese forces in China surrender at Nanjing
+1945-09-12|C|Japanese forces in South-East Asia surrender to Mountbatten at Singapore
+1939-09-22|E|Lwów surrenders to the Red Army; German and Soviet troops hold a joint parade at Brest-Litovsk
+1939-10-26|G|The General Government formally comes into existence under Hans Frank; forced labour is decreed for Polish Jews
+1940-01-05|G|Leslie Hore-Belisha is dismissed as British Secretary of State for War
+1940-01-16|W|Hitler postpones the Western offensive until spring after the Mechelen incident and bad weather
+1940-01-26|G|The 1911 US–Japanese commercial treaty lapses, opening the way to trade restrictions
+1940-02-23|A|Crews of Ajax and Exeter march through London after the River Plate victory
+1940-02-29|G|Finnish government decides to open peace negotiations with Moscow
+1940-03-02|E|Soviet troops cross the frozen Bay of Viipuri to outflank the city
+1940-03-05|E|Soviet Politburo approves Beria's proposal to shoot the Polish prisoners of war
+1940-04-17|W|British land at Åndalsnes; the cruiser Suffolk is badly damaged after shelling Stavanger
+1940-04-23|W|British and Norwegian troops are defeated at Tretten in the Gudbrandsdal
+1940-07-22|G|Britain forms the Special Operations Executive to "set Europe ablaze"
+1940-08-05|E|Latvia and Estonia (6 August) are annexed by the Soviet Union, following Lithuania on 3 August
+1940-08-30|G|Second Vienna Award forces Romania to cede northern Transylvania to Hungary
+1940-10-04|G|Hitler and Mussolini meet again at the Brenner Pass
+1940-10-08|G|German troops begin entering Romania, nominally as a training mission
+1941-01-30|M|Australians take Derna in Cyrenaica
+1941-02-19|W|Swansea's "Three Nights' Blitz" (19–21 February)
+1941-08-08|E|Soviet naval bombers from Saaremaa make the first raid on Berlin
+1941-09-27|G|SS Patrick Henry, the first Liberty ship, is launched in Baltimore
+1942-04-23|W|Luftwaffe begins the "Baedeker raids" on historic English cities, starting with Exeter
+1942-09-05|P|Japanese evacuate Milne Bay, their first defeat on land
+1942-09-24|G|Hitler dismisses Army Chief of Staff Franz Halder
+1942-10-03|W|First successful launch of the A4 (V-2) rocket at Peenemünde
+1943-03-13|W|Officers' bomb planted on Hitler's aircraft at Smolensk fails to explode
+1943-03-26|M|New Zealand "left hook" through the Tebaga Gap outflanks the Mareth Line
+1943-04-04|W|US bombers attack the Renault works at Boulogne-Billancourt near Paris
+1943-05-22|G|Stalin dissolves the Comintern
+1943-06-01|A|BOAC Flight 777, carrying the actor Leslie Howard, is shot down over the Bay of Biscay
+1943-06-20|W|Operation Bellicose: first RAF shuttle-bombing raid, flying on to North Africa after attacking Friedrichshafen
+1943-12-28|M|Canadians clear Ortona after a week of house-to-house fighting
+1944-01-04|E|Red Army crosses the pre-war Polish border
+1944-04-28|W|Exercise Tiger: German E-boats sink US landing ships rehearsing off Slapton Sands
+1944-05-06|C|Gandhi released from detention on health grounds
+1944-11-01|W|Operation Infatuate: Commonwealth landings on Walcheren to open the Scheldt
+1944-11-16|W|Operation Queen: US offensive towards the Roer after the heaviest tactical bombing of the war
+1945-05-15|M|Last pitched battle in Europe at Poljana, Slovenia (14–15 May)
+1945-06-13|P|Admiral Ota's naval force is destroyed on Okinawa's Oroku peninsula
+1945-07-05|G|Polling day in the British general election; the count is delayed for service votes
+1945-07-05|P|MacArthur declares the Philippines liberated
+1945-07-10|P|US carrier aircraft begin sustained strikes on the Japanese home islands
+`;
+
+const THEATRES=[
+  {k:"W",n:"Western Europe",s:"West"},
+  {k:"E",n:"Eastern Front",s:"East"},
+  {k:"M",n:"Mediterranean & Middle East",s:"Med"},
+  {k:"A",n:"Atlantic & Arctic",s:"Atlantic"},
+  {k:"P",n:"Pacific & South-East Asia",s:"Pacific"},
+  {k:"C",n:"China–Burma–India",s:"CBI"},
+  {k:"G",n:"Politics & diplomacy",s:"Politics"}
+];
+const TN=Object.fromEntries(THEATRES.map(t=>[t.k,t]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const START=Date.UTC(1939,7,28), DAY=864e5;
+const ev=EVENTS.trim().split("\n").map(l=>{const [d,t,x]=l.split("|");const [y,m,dd]=d.split("-").map(Number);const ts=Date.UTC(y,m-1,dd);return {ts,y,m,d:dd,t,x,w:Math.floor((ts-START)/DAY/7)}}).sort((a,b)=>a.ts-b.ts);
+const NW=Math.max(...ev.map(e=>e.w))+1;
+const weeks=Array.from({length:NW},(_,i)=>({i,ts:START+i*7*DAY,ev:[]}));
+ev.forEach(e=>weeks[e.w].ev.push(e));
+const fmt=ts=>{const d=new Date(ts);return d.getUTCDate()+" "+MON[d.getUTCMonth()]};
+const fmtY=ts=>{const d=new Date(ts);return fmt(ts)+" "+d.getUTCFullYear()};
+const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+let active=new Set(THEATRES.map(t=>t.k)), q="";
+try{const s=JSON.parse(localStorage.getItem("ww2-theatres")||"null");if(Array.isArray(s)&&s.length)active=new Set(s)}catch(e){}
+
+document.getElementById("stats").innerHTML=`<span><b>${NW}</b> weeks</span><span><b>${ev.length}</b> events</span><span><b>${THEATRES.length}</b> theatres</span>`;
+
+const chips=document.getElementById("chips");
+THEATRES.forEach(t=>{const b=document.createElement("button");b.className="chip";b.type="button";b.style.setProperty("--c",`var(--t-${t.k})`);b.dataset.k=t.k;b.innerHTML=`<span class="sw"></span>${t.n}`;b.onclick=()=>{active.has(t.k)?active.delete(t.k):active.add(t.k);save();render()};chips.appendChild(b)});
+const all=document.createElement("button");all.className="yr";all.type="button";all.textContent="All";all.onclick=()=>{active=new Set(THEATRES.map(t=>t.k));save();render()};chips.appendChild(all);
+function save(){try{localStorage.setItem("ww2-theatres",JSON.stringify([...active]))}catch(e){}}
+
+const yrs=document.getElementById("years");
+[1939,1940,1941,1942,1943,1944,1945].forEach(y=>{const b=document.createElement("button");b.className="yr";b.type="button";b.textContent=y;b.onclick=()=>{const el=document.getElementById("y"+y);el&&el.scrollIntoView({block:"start"})};yrs.appendChild(b)});
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hl(x){if(!q)return esc(x);const i=x.toLowerCase().indexOf(q);if(i<0)return esc(x);return esc(x.slice(0,i))+"<mark>"+esc(x.slice(i,i+q.length))+"</mark>"+esc(x.slice(i+q.length))}
+
+function render(){
+  chips.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",active.has(b.dataset.k)));
+  let html="",shown=0,wkShown=0,lastY=0;
+  const order=THEATRES.map(t=>t.k);
+  for(const w of weeks){
+    const list=w.ev.filter(e=>active.has(e.t)&&(!q||e.x.toLowerCase().includes(q))).sort((a,b)=>a.ts-b.ts||order.indexOf(a.t)-order.indexOf(b.t));
+    if(!list.length)continue;
+    const endTs=w.ts+6*DAY, y=new Date(w.ts+3*DAY).getUTCFullYear();
+    if(y!==lastY){const c=weeks.filter(x=>new Date(x.ts+3*DAY).getUTCFullYear()===y).length;html+=`<h2 class="year" id="y${y}">${y}<small>${c} weeks</small></h2>`;lastY=y}
+    const present=order.filter(k=>list.some(e=>e.t===k));
+    html+=`<section class="week" id="w${w.i+1}"><div class="wk-label"><b>Week ${w.i+1}</b>${fmt(w.ts)} – ${fmtY(endTs)}<span class="ticks">${present.map(k=>`<i style="--c:var(--t-${k})" title="${TN[k].n}"></i>`).join("")}</span></div><ul class="ev">`;
+    for(const e of list){html+=`<li style="--c:var(--t-${e.t})"><span class="tag" title="${TN[e.t].n}">${TN[e.t].s}</span><span class="d">${e.d} ${MON[e.m-1]}</span><span class="txt">${hl(e.x)}</span></li>`}
+    html+=`</ul></section>`;shown+=list.length;wkShown++;
+  }
+  document.getElementById("tl").innerHTML=html||`<p class="empty">No events match. Try another search term or switch more theatres on.</p>`;
+  document.getElementById("count").textContent=`${shown} events in ${wkShown} weeks`;
+  drawStrip();
+}
+
+const cv=document.getElementById("strip"),ctx=cv.getContext("2d");
+const ROW=14,TOP=22,LEFT=58;
+function drawStrip(){
+  const box=cv.parentElement.clientWidth, cw=Math.max(3,Math.floor((box-LEFT-8)/NW));
+  const W=LEFT+cw*NW+8,H=TOP+ROW*THEATRES.length+6,dpr=window.devicePixelRatio||1;
+  cv.style.width=W+"px";cv.style.height=H+"px";cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const muted=cssVar("--muted"),rule=cssVar("--rule"),faint=cssVar("--faint");
+  ctx.font="11px "+cssVar("--mono");ctx.textBaseline="middle";
+  // year ticks
+  let lastY=0;
+  weeks.forEach(w=>{const y=new Date(w.ts).getUTCFullYear();if(y!==lastY){lastY=y;const x=LEFT+w.i*cw;ctx.fillStyle=rule;ctx.fillRect(x,TOP-4,1,H-TOP+4);ctx.fillStyle=muted;ctx.fillText(String(y),x+3,9)}});
+  THEATRES.forEach((t,r)=>{
+    const col=cssVar("--t-"+t.k),y=TOP+r*ROW;
+    ctx.fillStyle=muted;ctx.fillText(t.s,2,y+ROW/2);
+    ctx.fillStyle=faint;ctx.fillRect(LEFT,y+1,cw*NW,ROW-3);
+    weeks.forEach(w=>{
+      const n=w.ev.filter(e=>e.t===t.k&&(!q||e.x.toLowerCase().includes(q))).length;
+      if(!n)return;
+      ctx.globalAlpha=active.has(t.k)?Math.min(1,.35+.25*n):.12;
+      ctx.fillStyle=col;ctx.fillRect(LEFT+w.i*cw,y+1,Math.max(1,cw-1),ROW-3);
+    });
+    ctx.globalAlpha=1;
+  });
+  cv._cw=cw;
+}
+function weekAt(ev){const r=cv.getBoundingClientRect();const i=Math.floor((ev.clientX-r.left-LEFT)/cv._cw);return i>=0&&i<NW?i:-1}
+cv.addEventListener("mousemove",e=>{const i=weekAt(e);document.getElementById("ovHover").textContent=i<0?" ":`Week ${i+1} · ${fmtY(weeks[i].ts)} · ${weeks[i].ev.length} events`});
+cv.addEventListener("mouseleave",()=>document.getElementById("ovHover").textContent=" ");
+cv.addEventListener("click",e=>{const i=weekAt(e);if(i<0)return;
+  let t=null;for(let j=i;j<NW&&!t;j++)t=document.getElementById("w"+(j+1));
+  if(t){t.scrollIntoView({block:"start"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")}});
+
+let tmr;document.getElementById("q").addEventListener("input",e=>{clearTimeout(tmr);tmr=setTimeout(()=>{q=e.target.value.trim().toLowerCase();render()},120)});
+addEventListener("resize",()=>{clearTimeout(window._rs);window._rs=setTimeout(drawStrip,150)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawStrip);
+new MutationObserver(drawStrip).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+render();
+document.fonts&&document.fonts.ready.then(drawStrip);
+if(location.hash&&/^#(w\d+|y\d{4})$/.test(location.hash)){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}
+</script>
+
+</body></html>
